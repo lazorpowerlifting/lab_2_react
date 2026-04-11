@@ -9,47 +9,47 @@ import Footer from "./components/Footer";
 import ContactForm from "./components/ContactForm";
 
 function App() {
-  // 1. Беремо початкову тему або з пам'яті браузера, або по часу
+  // 1. Початкова тема: або з пам'яті, або по часу (день/ніч)
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("theme");
     if (saved) return saved;
-    
     const hour = new Date().getHours();
     return (hour >= 7 && hour < 21) ? "light" : "dark";
   });
 
-  // 2. Застосовуємо тему до всього документа і зберігаємо в пам'ять
+  // 2. Ефект для зміни теми та збереження в localStorage
   useEffect(() => {
+    const root = window.document.documentElement;
     if (theme === "dark") {
-      document.documentElement.classList.add("dark");
+      root.classList.add("dark");
     } else {
-      document.documentElement.classList.remove("dark");
+      root.classList.remove("dark");
     }
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  // 3. Функція для кнопки
+  // 3. Функція для перемикання теми
   const toggleTheme = () => {
     setTheme(prev => (prev === "light" ? "dark" : "light"));
   };
 
   return (
-    // Додав клас dark:text-white сюди, щоб текст ставав білим всюди
-    <div className="bg-gray-100 dark:bg-gray-900 dark:text-white min-h-screen transition duration-300">
+    <div className="bg-gray-100 dark:bg-gray-900 dark:text-white min-h-screen transition-colors duration-500">
       
       {/* ПЕРЕДАЄМО функцію в Header */}
-      <Header toggleTheme={toggleTheme} currentTheme={theme} />
+      <Header toggleTheme={toggleTheme} />
 
       <main className="container mx-auto py-8">
-        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition duration-300">
+        {/* Кожна секція з анімацією при наведенні та підтримкою темної теми */}
+        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
           <About />
         </section>
 
-        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition duration-300">
+        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
           <Education />
         </section>
 
-        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition duration-300">
+        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
           <Skills />
         </section>
 
@@ -57,7 +57,7 @@ function App() {
 
         <ContactForm />
 
-        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition duration-300">
+        <section className="bg-white dark:bg-gray-800 m-4 p-6 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
           <Contact />
         </section>
       </main>
